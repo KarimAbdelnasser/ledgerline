@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline — payments that land exactly once</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f6feb%27/%3E%3Cpath d=%27M8 20l5-8 5 6 6-9%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f6feb%27/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"></span>Ledgerline</div>
+  <div class="env">sandbox · no real money</div>
+  <button id="resetAll" class="env" style="cursor:pointer">reset sandbox</button>
+  <div class="stat"><span id="cCharges">0</span> charges · <span id="cTaken">$0.00</span> taken · <span id="cMismatch">0</span> mismatches</div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Take the money once. Know that you did.</h1>
+    <p class="lede">A payments API with a simulated gateway you can break on purpose: duplicate requests, dropped callbacks, replayed webhooks, refunds and a reconciliation run that finds what the provider and the ledger disagree about.</p>
+  </section>
+
+  <div class="grid">
+    <nav class="scenarios" id="scenarios"></nav>
+
+    <section class="stage">
+      <div class="stagehead">
+        <h2 id="sceneTitle">Idempotency</h2>
+        <p id="sceneDesc"></p>
+      </div>
+      <div class="controls" id="controls"></div>
+      <div class="panels">
+        <div class="panel">
+          <h3>Engine ledger</h3>
+          <div class="tablewrap"><table id="ledger"><thead><tr><th>charge</th><th>key</th><th>amount</th><th>state</th><th>attempts</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h3>Provider ledger</h3>
+          <div class="tablewrap"><table id="provider"><thead><tr><th>charge</th><th>amount</th><th>state</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Reconciliation</h3>
+        <div id="mismatches"><div class="empty">Not run yet.</div></div>
+      </div>
+      <div class="panel log">
+        <h3>Event log <button id="clearLog" class="ghost">clear</button></h3>
+        <ol id="log"></ol>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="core/ledger.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
