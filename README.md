@@ -27,7 +27,7 @@ The gateway is simulated inside the project, so the demo is watchable without a 
 ## Run it locally
 
 ```bash
-git clone <this repo>
+git clone https://github.com/KarimAbdelnasser/ledgerline.git
 cd ledgerline
 
 # front end (no build step)
